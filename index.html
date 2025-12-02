@@ -1,228 +1,1484 @@
-<!DOCTYPE html>
-<html lang="en">
-<head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Impact Gravity - Wild Brochure</title>
-<style>
-@import url('https://fonts.googleapis.com/css2?family=Outfit:wght@400;600;800;900&family=Space+Grotesk:wght@700&display=swap');
-* {
-margin: 0;
-padding: 0;
-box-sizing: border-box;
-}
-body {
-font-family: 'Outfit', sans-serif;
-background: #000;
-color: #fff;
-overflow-x: hidden;
-cursor: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" width="20" height="20"><circle cx="10" cy="10" r="8" fill="%2314b8a6"/></svg>'), auto;
-}
-.cursor-dot {
-width: 8px;
-height: 8px;
-background: linear-gradient(135deg, #14b8a6, #10b981);
-border-radius: 50%;
-position: fixed;
-pointer-events: none;
-z-index: 9999;
-mix-blend-mode: screen;
-animation: fade 1s forwards;
-}
-@keyframes fade {
-to {
-transform: scale(3);
-opacity: 0;
-}
-}
-.bg-grid {
-position: fixed;
-width: 100%;
-height: 100%;
-background: linear-gradient(90deg, rgba(20, 184, 166, 0.03) 1px, transparent 1px), linear-gradient(rgba(20, 184, 166, 0.03) 1px, transparent 1px);
-background-size: 50px 50px;
-animation: gridMove 20s linear infinite;
-z-index: 0;
-}
-@keyframes gridMove {
-0% { transform: translate(0, 0); }
-100% { transform: translate(50px, 50px); }
-}
-.shape {
-position: fixed;
-opacity: 0.15;
-animation: float 15s infinite ease-in-out;
-}
-.shape1 {
-width: 200px;
-height: 200px;
-background: linear-gradient(135deg, #14b8a6, transparent);
-border-radius: 30% 70% 70% 30% / 30% 30% 70% 70%;
-top: 10%;
-left: 5%;
-animation-delay: 0s;
-}
-.shape2 {
-width: 150px;
-height: 150px;
-background: linear-gradient(135deg, #10b981, transparent);
-border-radius: 50%;
-top: 60%;
-right: 10%;
-animation-delay: 5s;
-}
-.shape3 {
-width: 180px;
-height: 180px;
-background: linear-gradient(135deg, #06b6d4, transparent);
-border-radius: 20% 80% 20% 80% / 80% 20% 80% 20%;
-bottom: 15%;
-left: 50%;
-animation-delay: 10s;
-}
-@keyframes float {
-0%, 100% { transform: translate(0, 0) rotate(0deg); }
-33% { transform: translate(30px, -30px) rotate(120deg); }
-66% { transform: translate(-30px, 30px) rotate(240deg); }
-}
-.container {
-max-width: 1400px;
-margin: 0 auto;
-padding: 40px;
-position: relative;
-z-index: 10;
-}
-.hero {
-min-height: 100vh;
-display: flex;
-flex-direction: column;
-justify-content: center;
-align-items: center;
-text-align: center;
-position: relative;
-overflow: hidden;
-}
-.logo-explosion {
-font-family: 'Space Grotesk', sans-serif;
-font-size: clamp(48px, 10vw, 100px);
-font-weight: 900;
-background: linear-gradient(135deg, #14b8a6 0%, #10b981 25%, #06b6d4 50%, #f59e0b 75%, #ef4444 100%);
-background-size: 200% auto;
--webkit-background-clip: text;
--webkit-text-fill-color: transparent;
-background-clip: text;
-animation: gradientShift 3s ease infinite;
-letter-spacing: -0.05em;
-line-height: 1.1;
-margin-bottom: 10px;
-text-transform: uppercase;
-transform-style: preserve-3d;
-}
-@keyframes gradientShift {
-0%, 100% { background-position: 0% 50%; }
-50% { background-position: 100% 50%; }
-}
-.tagline {
-font-size: clamp(20px, 3vw, 36px);
-font-weight: 600;
-color: #14b8a6;
-margin-bottom: 50px;
-animation: fadeSlideUp 1s ease 0.3s both;
-}
-@keyframes fadeSlideUp {
-from {
-opacity: 0;
-transform: translateY(30px);
-}
-to {
-opacity: 1;
-transform: translateY(0);
-}
-}
-.stats-mega {
-display: grid;
-grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
-gap: 30px;
-margin: 60px 0;
-perspective: 1000px;
-}
-.stat-box {
-background: linear-gradient(135deg, rgba(20, 184, 166, 0.1), rgba(16, 185, 129, 0.1));
-border: 3px solid transparent;
-border-radius: 30px;
-padding: 40px 30px;
-position: relative;
-transform-style: preserve-3d;
-transition: all 0.5s cubic-bezier(0.175, 0.885, 0.32, 1.275);
-overflow: hidden;
-}
-.stat-box:hover {
-transform: rotateY(10deg) rotateX(10deg) scale(1.1);
-border-color: #14b8a6;
-}
-.stat-num {
-font-size: clamp(48px, 6vw, 72px);
-font-weight: 900;
-background: linear-gradient(135deg, #14b8a6, #06b6d4);
--webkit-background-clip: text;
--webkit-text-fill-color: transparent;
-background-clip: text;
-display: block;
-margin-bottom: 10px;
-}
-.stat-label {
-font-size: 16px;
-color: #94a3b8;
-font-weight: 600;
-text-transform: uppercase;
-letter-spacing: 2px;
-}
-</style>
-</head>
-<body>
-<div class="bg-grid"></div>
-<div class="shape shape1"></div>
-<div class="shape shape2"></div>
-<div class="shape shape3"></div>
 
+<!DOCTYPE html> <html lang="en"> <head> <meta charset="UTF-8"> <meta name="viewport" content="width=device-width, initial-scale=1.0"> <title>Impact Gravity - Wild Brochure</title> <style> @import url('https://fonts.googleapis.com/css2?family=Outfit:wght@400;600;800;900&family=Space+Grotesk:wght@700&display=swap');
+    * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+    }
+    
+    body {
+        font-family: 'Outfit', sans-serif;
+        background: #000;
+        color: #fff;
+        overflow-x: hidden;
+        cursor: url('data:image/svg+xml;utf8,<svg xmlns="<http://www.w3.org/2000/svg>" width="20" height="20"><circle cx="10" cy="10" r="8" fill="%2314b8a6"/></svg>'), auto;
+    }
+/ Cursor Trail Effect /
+.cursor-dot { width: 8px; height: 8px; background: linear-gradient(135deg, #14b8a6, #10b981); border-radius: 50%; position: fixed; pointer-events: none; z-index: 9999; mix-blend-mode: screen; animation: fade 1s forwards; }
+    @keyframes fade {
+        to { transform: scale(3); opacity: 0; }
+    }
+/ Animated Background Grid /
+.bg-grid { position: fixed; width: 100%; height: 100%; background: linear-gradient(90deg, rgba(20, 184, 166, 0.03) 1px, transparent 1px), linear-gradient(rgba(20, 184, 166, 0.03) 1px, transparent 1px); background-size: 50px 50px; animation: gridMove 20s linear infinite; z-index: 0; }
+    @keyframes gridMove {
+        0% { transform: translate(0, 0); }
+        100% { transform: translate(50px, 50px); }
+    }
+/ Floating Shapes /
+.shape { position: fixed; opacity: 0.15; animation: float 15s infinite ease-in-out; }
+    .shape1 {
+        width: 200px;
+        height: 200px;
+        background: linear-gradient(135deg, #14b8a6, transparent);
+        border-radius: 30% 70% 70% 30% / 30% 30% 70% 70%;
+        top: 10%;
+        left: 5%;
+        animation-delay: 0s;
+    }
+    
+    .shape2 {
+        width: 150px;
+        height: 150px;
+        background: linear-gradient(135deg, #10b981, transparent);
+        border-radius: 50%;
+        top: 60%;
+        right: 10%;
+        animation-delay: 5s;
+    }
+    
+    .shape3 {
+        width: 180px;
+        height: 180px;
+        background: linear-gradient(135deg, #06b6d4, transparent);
+        border-radius: 20% 80% 20% 80% / 80% 20% 80% 20%;
+        bottom: 15%;
+        left: 50%;
+        animation-delay: 10s;
+    }
+    
+    @keyframes float {
+        0%, 100% { transform: translate(0, 0) rotate(0deg); }
+        33% { transform: translate(30px, -30px) rotate(120deg); }
+        66% { transform: translate(-30px, 30px) rotate(240deg); }
+    }
+    
+    .container {
+        max-width: 1400px;
+        margin: 0 auto;
+        padding: 40px;
+        position: relative;
+        z-index: 10;
+    }
+/ Mega Hero Section /
+.hero { min-height: 100vh; display: flex; flex-direction: column; justify-content: center; align-items: center; text-align: center; position: relative; overflow: hidden; }
+    .logo-explosion {
+        font-family: 'Space Grotesk', sans-serif;
+        font-size: clamp(48px, 10vw, 100px);
+        font-weight: 900;
+        background: linear-gradient(135deg, #14b8a6 0%, #10b981 25%, #06b6d4 50%, #f59e0b 75%, #ef4444 100%);
+        background-size: 200% auto;
+        -webkit-background-clip: text;
+        -webkit-text-fill-color: transparent;
+        background-clip: text;
+        animation: gradientShift 3s ease infinite;
+        letter-spacing: -0.05em;
+        line-height: 1.1;
+        margin-bottom: 10px;
+        text-transform: uppercase;
+        transform-style: preserve-3d;
+    }
+    
+    @keyframes gradientShift {
+        0%, 100% { background-position: 0% 50%; }
+        50% { background-position: 100% 50%; }
+    }
+    
+    @keyframes glitch {
+        0%, 90%, 100% { transform: translate(0); }
+        92% { transform: translate(-5px, 2px); }
+        94% { transform: translate(5px, -2px); }
+        96% { transform: translate(-5px, -2px); }
+    }
+    
+    .tagline {
+        font-size: clamp(20px, 3vw, 36px);
+        font-weight: 600;
+        color: #14b8a6;
+        margin-bottom: 50px;
+        animation: fadeSlideUp 1s ease 0.3s both;
+    }
+    
+    @keyframes fadeSlideUp {
+        from { opacity: 0; transform: translateY(30px); }
+        to { opacity: 1; transform: translateY(0); }
+    }
+/ 3D Rotating Stats /
+.stats-mega { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 30px; margin: 60px 0; perspective: 1000px; }
+    .stat-box {
+        background: linear-gradient(135deg, rgba(20, 184, 166, 0.1), rgba(16, 185, 129, 0.1));
+        border: 3px solid transparent;
+        border-radius: 30px;
+        padding: 40px 30px;
+        position: relative;
+        transform-style: preserve-3d;
+        transition: all 0.5s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+        overflow: hidden;
+    }
+    
+    .stat-box::before {
+        content: '';
+        position: absolute;
+        inset: 0;
+        border-radius: 30px;
+        padding: 3px;
+        background: linear-gradient(135deg, #14b8a6, #10b981, #06b6d4);
+        -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+        -webkit-mask-composite: xor;
+        mask-composite: exclude;
+        animation: rotateBorder 4s linear infinite;
+    }
+    
+    @keyframes rotateBorder {
+        from { transform: rotate(0deg); }
+        to { transform: rotate(360deg); }
+    }
+    
+    .stat-box:hover {
+        transform: rotateY(10deg) rotateX(10deg) scale(1.1);
+        border-color: #14b8a6;
+    }
+    
+    .stat-num {
+        font-size: clamp(48px, 6vw, 72px);
+        font-weight: 900;
+        background: linear-gradient(135deg, #14b8a6, #06b6d4);
+        -webkit-background-clip: text;
+        -webkit-text-fill-color: transparent;
+        background-clip: text;
+        display: block;
+        margin-bottom: 10px;
+    }
+    
+    .stat-label {
+        font-size: 16px;
+        color: #94a3b8;
+        font-weight: 600;
+        text-transform: uppercase;
+        letter-spacing: 2px;
+    }
+/ Alert Section /
+.alert-crazy { background: linear-gradient(135deg, rgba(239, 68, 68, 0.2), rgba(249, 115, 22, 0.2)); border: 4px solid #ef4444; border-radius: 40px; padding: 50px; margin: 80px 0; position: relative; overflow: hidden; animation: pulse-border 2s ease-in-out infinite; }
+    @keyframes pulse-border {
+        0%, 100% { border-color: #ef4444; box-shadow: 0 0 30px rgba(239, 68, 68, 0.5); }
+        50% { border-color: #f97316; box-shadow: 0 0 60px rgba(249, 115, 22, 0.8); }
+    }
+    
+    .alert-crazy::before {
+        content: '';
+        position: absolute;
+        width: 100px;
+        height: 100px;
+        border: 8px solid #ef4444;
+        border-radius: 50%;
+        top: 30px;
+        right: 50px;
+        opacity: 0.2;
+    }
+    
+    .alert-crazy::after {
+        content: '!';
+        position: absolute;
+        font-size: 60px;
+        font-weight: 900;
+        color: #ef4444;
+        top: 45px;
+        right: 75px;
+        opacity: 0.3;
+    }
+    
+    @keyframes spin {
+        from { transform: rotate(0deg); }
+        to { transform: rotate(360deg); }
+    }
+    
+    .alert-crazy h2 {
+        font-size: clamp(32px, 5vw, 56px);
+        font-weight: 900;
+        color: #fff;
+        margin-bottom: 25px;
+        text-transform: uppercase;
+    }
+    
+    .alert-crazy p {
+        font-size: clamp(18px, 2.5vw, 24px);
+        line-height: 1.7;
+        color: #fca5a5;
+    }
+/ Service Cards - Wild Edition /
+.services-wild { display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 40px; margin: 80px 0; }
+    .service-wild {
+        background: linear-gradient(135deg, #0a0f1a, #1a1f2e);
+        border-radius: 40px;
+        padding: 50px;
+        position: relative;
+        overflow: hidden;
+        transition: all 0.4s ease;
+        cursor: pointer;
+    }
+    
+    .service-wild::before {
+        content: '';
+        position: absolute;
+        width: 200%;
+        height: 200%;
+        background: linear-gradient(135deg, #14b8a6, #10b981, #06b6d4, #14b8a6);
+        top: -50%;
+        left: -50%;
+        animation: rotateBg 6s linear infinite;
+        opacity: 0;
+        transition: opacity 0.4s;
+    }
+    
+    @keyframes rotateBg {
+        from { transform: rotate(0deg); }
+        to { transform: rotate(360deg); }
+    }
+    
+    .service-wild:hover::before {
+        opacity: 0.3;
+    }
+    
+    .service-wild:hover {
+        transform: translateY(-20px) scale(1.05);
+        box-shadow: 0 30px 80px rgba(20, 184, 166, 0.4);
+    }
+    
+    .service-emoji {
+        width: 80px;
+        height: 80px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        background: linear-gradient(135deg, rgba(20, 184, 166, 0.2), rgba(16, 185, 129, 0.2));
+        border-radius: 20px;
+        margin-bottom: 20px;
+        font-size: 40px;
+        font-weight: 900;
+        color: #14b8a6;
+    }
+    
+    .service-wild h3 {
+        font-size: 32px;
+        font-weight: 800;
+        color: #fff;
+        margin-bottom: 15px;
+        position: relative;
+        z-index: 1;
+    }
+    
+    .service-price {
+        font-size: 48px;
+        font-weight: 900;
+        background: linear-gradient(135deg, #14b8a6, #06b6d4);
+        -webkit-background-clip: text;
+        -webkit-text-fill-color: transparent;
+        background-clip: text;
+        margin-bottom: 20px;
+        position: relative;
+        z-index: 1;
+        display: flex;
+        align-items: baseline;
+        gap: 15px;
+        flex-wrap: wrap;
+    }
+    
+    .price-usd {
+        font-size: 28px;
+        font-weight: 700;
+        color: #94a3b8;
+        background: none;
+        -webkit-text-fill-color: #94a3b8;
+    }
+    
+    .service-desc {
+        font-size: 18px;
+        color: #94a3b8;
+        line-height: 1.6;
+        position: relative;
+        z-index: 1;
+    }
+/ Combo Madness /
+.combo-madness { background: radial-gradient(circle at 50% 50%, rgba(20, 184, 166, 0.15), transparent 70%); padding: 80px 0; margin: 80px 0; position: relative; }
+    .combo-title {
+        text-align: center;
+        font-size: clamp(40px, 6vw, 72px);
+        font-weight: 900;
+        margin-bottom: 60px;
+        background: linear-gradient(135deg, #f59e0b, #ef4444, #f59e0b);
+        background-size: 200% auto;
+        -webkit-background-clip: text;
+        -webkit-text-fill-color: transparent;
+        background-clip: text;
+        animation: gradientShift 3s ease infinite;
+    }
+    
+    .combo-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+        gap: 35px;
+    }
+    
+    .combo-box {
+        background: linear-gradient(135deg, rgba(20, 184, 166, 0.05), rgba(16, 185, 129, 0.05));
+        border: 3px solid #10b981;
+        border-radius: 35px;
+        padding: 45px;
+        position: relative;
+        transition: all 0.4s ease;
+    }
+    
+    .combo-box:hover {
+        transform: scale(1.08) rotate(-2deg);
+        border-color: #14b8a6;
+        box-shadow: 0 25px 70px rgba(20, 184, 166, 0.5);
+    }
+    
+    .combo-box h4 {
+        font-size: 28px;
+        font-weight: 800;
+        color: #fff;
+        margin-bottom: 20px;
+    }
+    
+    .combo-box .price {
+        font-size: 42px;
+        font-weight: 900;
+        color: #14b8a6;
+        margin-bottom: 15px;
+        display: flex;
+        align-items: baseline;
+        gap: 12px;
+        flex-wrap: wrap;
+        justify-content: center;
+    }
+    
+    .combo-usd {
+        font-size: 24px;
+        font-weight: 700;
+        color: #64748b;
+    }
+    
+    .save-badge {
+        display: inline-block;
+        background: linear-gradient(135deg, #f59e0b, #f97316);
+        color: #000;
+        padding: 8px 20px;
+        border-radius: 25px;
+        font-weight: 800;
+        font-size: 16px;
+        margin-bottom: 25px;
+        animation: wiggle 1s ease-in-out infinite;
+    }
+    
+    @keyframes wiggle {
+        0%, 100% { transform: rotate(-3deg); }
+        50% { transform: rotate(3deg); }
+    }
+    
+    .features {
+        list-style: none;
+        margin-top: 20px;
+    }
+    
+    .features li {
+        padding: 10px 0;
+        color: #cbd5e1;
+        font-size: 16px;
+        position: relative;
+        padding-left: 30px;
+    }
+    
+    .features li::before {
+        content: '✓';
+        position: absolute;
+        left: 0;
+        color: #10b981;
+        font-weight: 900;
+        font-size: 20px;
+    }
+/ CTA Explosion /
+.cta-explosion { text-align: center; padding: 100px 40px; position: relative; }
+    .limited-fire {
+        display: inline-block;
+        background: linear-gradient(135deg, #ef4444, #f97316);
+        color: #fff;
+        padding: 15px 40px;
+        border-radius: 50px;
+        font-size: 24px;
+        font-weight: 900;
+        margin-bottom: 50px;
+        animation: shake 1s ease-in-out infinite;
+        text-transform: uppercase;
+        letter-spacing: 2px;
+    }
+    
+    @keyframes shake {
+        0%, 100% { transform: translateX(0) rotate(0deg); }
+        25% { transform: translateX(-10px) rotate(-5deg); }
+        75% { transform: translateX(10px) rotate(5deg); }
+    }
+    
+    .cta-buttons {
+        display: flex;
+        gap: 30px;
+        justify-content: center;
+        flex-wrap: wrap;
+        margin-bottom: 60px;
+    }
+    
+    .mega-btn {
+        font-family: 'Outfit', sans-serif;
+        padding: 25px 60px;
+        border-radius: 60px;
+        font-size: 24px;
+        font-weight: 800;
+        border: none;
+        cursor: pointer;
+        transition: all 0.3s ease;
+        text-decoration: none;
+        text-transform: uppercase;
+        letter-spacing: 1px;
+        position: relative;
+        overflow: hidden;
+    }
+    
+    .mega-btn::before {
+        content: '';
+        position: absolute;
+        inset: 0;
+        background: linear-gradient(135deg, rgba(255,255,255,0.2), transparent);
+        transform: translateX(-100%);
+        transition: transform 0.4s;
+    }
+    
+    .mega-btn:hover::before {
+        transform: translateX(100%);
+    }
+    
+    .btn-whatsapp {
+        background: linear-gradient(135deg, #25D366, #128C7E);
+        color: #fff;
+        box-shadow: 0 15px 50px rgba(37, 211, 102, 0.4);
+    }
+    
+    .btn-whatsapp:hover {
+        transform: translateY(-10px) scale(1.05);
+        box-shadow: 0 20px 60px rgba(37, 211, 102, 0.6);
+    }
+    
+    .btn-email {
+        background: linear-gradient(135deg, #14b8a6, #06b6d4);
+        color: #fff;
+        box-shadow: 0 15px 50px rgba(20, 184, 166, 0.4);
+    }
+    
+    .btn-email:hover {
+        transform: translateY(-10px) scale(1.05);
+        box-shadow: 0 20px 60px rgba(20, 184, 166, 0.6);
+    }
+    
+    .contact {
+        font-size: 20px;
+        color: #94a3b8;
+        margin-bottom: 40px;
+    }
+    
+    .contact a {
+        color: #14b8a6;
+        text-decoration: none;
+        font-weight: 700;
+        transition: all 0.3s;
+    }
+    
+    .contact a:hover {
+        color: #10b981;
+        text-decoration: underline;
+    }
+    
+    .process-flow {
+        margin: 50px 0 40px;
+        padding: 40px;
+        background: linear-gradient(135deg, rgba(20, 184, 166, 0.1), rgba(16, 185, 129, 0.1));
+        border: 2px solid rgba(20, 184, 166, 0.3);
+        border-radius: 30px;
+    }
+    
+    .process-flow h3 {
+        text-align: center;
+        font-size: 32px;
+        font-weight: 800;
+        color: #fff;
+        margin-bottom: 30px;
+        text-transform: uppercase;
+        letter-spacing: 2px;
+    }
+    
+    .flow-steps {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        flex-wrap: wrap;
+        gap: 15px;
+    }
+    
+    .flow-step {
+        background: linear-gradient(135deg, #14b8a6, #10b981);
+        color: #fff;
+        padding: 15px 25px;
+        border-radius: 25px;
+        font-weight: 700;
+        font-size: 16px;
+        white-space: nowrap;
+        box-shadow: 0 5px 20px rgba(20, 184, 166, 0.3);
+        transition: all 0.3s ease;
+    }
+    
+    .flow-step:hover {
+        transform: translateY(-5px);
+        box-shadow: 0 10px 30px rgba(20, 184, 166, 0.5);
+    }
+    
+    .flow-arrow {
+        font-size: 24px;
+        color: #14b8a6;
+        font-weight: 700;
+    }
+/ Testimonials Section /
+.testimonials-section { margin: 80px 0; padding: 60px 40px; background: linear-gradient(135deg, rgba(16, 185, 129, 0.05), rgba(20, 184, 166, 0.05)); border-radius: 40px; position: relative; overflow: hidden; }
+    .testimonials-section::before {
+        content: '"';
+        position: absolute;
+        font-size: 300px;
+        color: rgba(20, 184, 166, 0.1);
+        top: -80px;
+        left: 20px;
+        font-family: Georgia, serif;
+        line-height: 1;
+    }
+    
+    .testimonials-title {
+        text-align: center;
+        font-size: clamp(36px, 5vw, 56px);
+        font-weight: 900;
+        color: #fff;
+        margin-bottom: 60px;
+        text-transform: uppercase;
+        letter-spacing: 2px;
+    }
+    
+    .testimonials-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+        gap: 35px;
+        position: relative;
+        z-index: 1;
+    }
+    
+    .testimonial-card {
+        background: linear-gradient(135deg, rgba(15, 23, 42, 0.9), rgba(30, 41, 59, 0.9));
+        border: 2px solid rgba(20, 184, 166, 0.3);
+        border-radius: 30px;
+        padding: 40px;
+        position: relative;
+        transition: all 0.4s ease;
+        overflow: hidden;
+    }
+    
+    .testimonial-card::before {
+        content: '';
+        position: absolute;
+        inset: 0;
+        background: linear-gradient(135deg, rgba(20, 184, 166, 0.1), rgba(16, 185, 129, 0.1));
+        opacity: 0;
+        transition: opacity 0.4s;
+        border-radius: 30px;
+    }
+    
+    .testimonial-card:hover {
+        transform: translateY(-10px);
+        border-color: #14b8a6;
+        box-shadow: 0 20px 50px rgba(20, 184, 166, 0.3);
+    }
+    
+    .testimonial-card:hover::before {
+        opacity: 1;
+    }
+    
+    .testimonial-header {
+        display: flex;
+        align-items: center;
+        gap: 15px;
+        margin-bottom: 25px;
+        position: relative;
+        z-index: 1;
+    }
+    
+    .testimonial-avatar {
+        width: 60px;
+        height: 60px;
+        border-radius: 50%;
+        background: linear-gradient(135deg, #14b8a6, #10b981);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 24px;
+        font-weight: 900;
+        color: #fff;
+        flex-shrink: 0;
+    }
+    
+    .testimonial-info h4 {
+        font-size: 20px;
+        font-weight: 700;
+        color: #fff;
+        margin-bottom: 5px;
+    }
+    
+    .testimonial-info .role {
+        font-size: 14px;
+        color: #14b8a6;
+        font-weight: 600;
+    }
+    
+    .testimonial-journey {
+        margin-bottom: 20px;
+        position: relative;
+        z-index: 1;
+    }
+    
+    .journey-item {
+        padding: 15px 20px;
+        border-radius: 15px;
+        margin-bottom: 15px;
+        font-size: 15px;
+        line-height: 1.6;
+    }
+    
+    .before {
+        background: rgba(239, 68, 68, 0.1);
+        border-left: 4px solid #ef4444;
+        color: #fca5a5;
+    }
+    
+    .after {
+        background: rgba(16, 185, 129, 0.1);
+        border-left: 4px solid #10b981;
+        color: #6ee7b7;
+    }
+    
+    .journey-label {
+        font-weight: 700;
+        text-transform: uppercase;
+        font-size: 12px;
+        letter-spacing: 1px;
+        margin-bottom: 5px;
+        display: block;
+    }
+    
+    .testimonial-text {
+        font-size: 16px;
+        color: #cbd5e1;
+        line-height: 1.7;
+        font-style: italic;
+        position: relative;
+        z-index: 1;
+    }
+    
+    .footer {
+        text-align: center;
+        color: #475569;
+        font-size: 16px;
+        padding: 40px 0;
+        border-top: 2px solid rgba(71, 85, 105, 0.3);
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        gap: 20px;
+    }
+    
+    .footer-logo {
+        width: 60px;
+        height: 60px;
+        position: relative;
+        margin-bottom: 10px;
+    }
+    
+    .footer-logo .logo-gravity-core {
+        width: 30px;
+        height: 30px;
+    }
+    
+    .footer-logo .logo-impact-arrow {
+        width: 15px;
+        height: 40px;
+        top: 10%;
+    }
+    
+    .footer-logo .logo-orbital-ring {
+        border-width: 1px;
+    }
+    
+    .footer-logo .logo-ring-1 {
+        width: 50px;
+        height: 50px;
+    }
+    
+    .footer-logo .logo-ring-2 {
+        width: 60px;
+        height: 60px;
+    }
+    
+    .footer-logo .logo-node {
+        width: 4px;
+        height: 4px;
+    }
+/ Booking Modal /
+.booking-modal { display: none; position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(0, 0, 0, 0.9); z-index: 10000; overflow-y: auto; padding: 20px; }
+    .booking-modal.active {
+        display: flex;
+        justify-content: center;
+        align-items: center;
+    }
+    
+    .booking-content {
+        background: linear-gradient(135deg, #1e293b, #334155);
+        border: 3px solid #14b8a6;
+        border-radius: 30px;
+        padding: 50px;
+        max-width: 700px;
+        width: 100%;
+        position: relative;
+        animation: modalSlideIn 0.4s ease;
+    }
+    
+    @keyframes modalSlideIn {
+        from { transform: translateY(-50px); opacity: 0; }
+        to { transform: translateY(0); opacity: 1; }
+    }
+    
+    .modal-close {
+        position: absolute;
+        top: 20px;
+        right: 20px;
+        background: none;
+        border: none;
+        color: #94a3b8;
+        font-size: 32px;
+        cursor: pointer;
+        transition: all 0.3s;
+    }
+    
+    .modal-close:hover {
+        color: #ef4444;
+        transform: rotate(90deg);
+    }
+    
+    .booking-step {
+        display: none;
+    }
+    
+    .booking-step.active {
+        display: block;
+    }
+    
+    .step-title {
+        font-size: 32px;
+        font-weight: 900;
+        background: linear-gradient(135deg, #14b8a6, #10b981);
+        -webkit-background-clip: text;
+        -webkit-text-fill-color: transparent;
+        background-clip: text;
+        margin-bottom: 30px;
+        text-align: center;
+    }
+    
+    .form-group {
+        margin-bottom: 25px;
+    }
+    
+    .form-label {
+        display: block;
+        font-size: 16px;
+        font-weight: 600;
+        color: #cbd5e1;
+        margin-bottom: 10px;
+    }
+    
+    .form-input, .form-select {
+        width: 100%;
+        padding: 15px 20px;
+        background: rgba(15, 23, 42, 0.8);
+        border: 2px solid rgba(20, 184, 166, 0.3);
+        border-radius: 15px;
+        color: #fff;
+        font-size: 16px;
+        transition: all 0.3s;
+    }
+    
+    .form-input:focus, .form-select:focus {
+        outline: none;
+        border-color: #14b8a6;
+        box-shadow: 0 0 20px rgba(20, 184, 166, 0.3);
+    }
+    
+    .time-slots-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fill, minmax(120px, 1fr));
+        gap: 15px;
+        margin-top: 20px;
+    }
+    
+    .time-slot {
+        padding: 15px;
+        background: rgba(15, 23, 42, 0.8);
+        border: 2px solid rgba(20, 184, 166, 0.3);
+        border-radius: 15px;
+        text-align: center;
+        cursor: pointer;
+        transition: all 0.3s;
+        font-weight: 600;
+        color: #cbd5e1;
+    }
+    
+    .time-slot:hover {
+        border-color: #14b8a6;
+        background: rgba(20, 184, 166, 0.2);
+        transform: translateY(-3px);
+    }
+    
+    .time-slot.selected {
+        background: linear-gradient(135deg, #14b8a6, #10b981);
+        border-color: #10b981;
+        color: #fff;
+    }
+    
+    .time-slot.disabled {
+        opacity: 0.3;
+        cursor: not-allowed;
+    }
+    
+    .booking-summary {
+        background: rgba(20, 184, 166, 0.1);
+        border: 2px solid #14b8a6;
+        border-radius: 20px;
+        padding: 25px;
+        margin: 30px 0;
+    }
+    
+    .summary-row {
+        display: flex;
+        justify-content: space-between;
+        padding: 12px 0;
+        border-bottom: 1px solid rgba(148, 163, 184, 0.2);
+        color: #cbd5e1;
+    }
+    
+    .summary-row:last-child {
+        border-bottom: none;
+        font-size: 24px;
+        font-weight: 900;
+        color: #14b8a6;
+        margin-top: 10px;
+    }
+    
+    .payment-qr {
+        text-align: center;
+        padding: 30px;
+        background: #fff;
+        border-radius: 20px;
+        margin: 30px 0;
+    }
+    
+    .qr-placeholder {
+        width: 250px;
+        height: 250px;
+        margin: 0 auto 20px;
+        background: linear-gradient(135deg, #f0f9ff, #e0f2fe);
+        border: 3px dashed #14b8a6;
+        border-radius: 20px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 18px;
+        color: #64748b;
+        font-weight: 600;
+    }
+    
+    .upi-id {
+        background: #f1f5f9;
+        padding: 15px 25px;
+        border-radius: 15px;
+        font-family: monospace;
+        font-size: 18px;
+        color: #334155;
+        font-weight: 700;
+        margin: 20px 0;
+        display: inline-block;
+    }
+    
+    .payment-instructions {
+        text-align: left;
+        background: rgba(16, 185, 129, 0.1);
+        border-left: 4px solid #10b981;
+        padding: 20px;
+        border-radius: 10px;
+        margin: 20px 0;
+        color: #cbd5e1;
+        line-height: 1.8;
+    }
+    
+    .payment-instructions li {
+        margin-bottom: 10px;
+    }
+    
+    .modal-btn {
+        width: 100%;
+        padding: 18px;
+        background: linear-gradient(135deg, #14b8a6, #10b981);
+        border: none;
+        border-radius: 15px;
+        color: #fff;
+        font-size: 18px;
+        font-weight: 700;
+        cursor: pointer;
+        transition: all 0.3s;
+        margin-top: 20px;
+    }
+    
+    .modal-btn:hover {
+        transform: translateY(-3px);
+        box-shadow: 0 10px 30px rgba(20, 184, 166, 0.4);
+    }
+    
+    .modal-btn:disabled {
+        opacity: 0.5;
+        cursor: not-allowed;
+    }
+    
+    .modal-btn-secondary {
+        background: transparent;
+        border: 2px solid #14b8a6;
+    }
+    
+    .success-icon {
+        width: 100px;
+        height: 100px;
+        margin: 0 auto 30px;
+        background: linear-gradient(135deg, #10b981, #14b8a6);
+        border-radius: 50%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 50px;
+        animation: successPop 0.5s ease;
+    }
+    
+    @keyframes successPop {
+        0% { transform: scale(0); }
+        50% { transform: scale(1.2); }
+        100% { transform: scale(1); }
+    }
+    
+    .meet-link {
+        background: #5865F2;
+        color: #fff;
+        padding: 15px 30px;
+        border-radius: 15px;
+        text-decoration: none;
+        display: inline-block;
+        font-weight: 700;
+        margin: 20px 0;
+        transition: all 0.3s;
+    }
+    
+    .meet-link:hover {
+        transform: translateY(-3px);
+        box-shadow: 0 10px 30px rgba(88, 101, 242, 0.4);
+    }
+    
+    .loading-spinner {
+        display: inline-block;
+        width: 30px;
+        height: 30px;
+        border: 3px solid rgba(20, 184, 166, 0.3);
+        border-top-color: #14b8a6;
+        border-radius: 50%;
+        animation: spin 1s linear infinite;
+        margin: 20px auto;
+    }
+    
+    @keyframes spin {
+        to { transform: rotate(360deg); }
+    }
+/ Scroll Progress Bar /
+.scroll-progress { position: fixed; top: 0; left: 0; height: 5px; background: linear-gradient(90deg, #14b8a6, #10b981, #06b6d4); z-index: 9999; transform-origin: left; animation: gradientShift 3s ease infinite; }
+    @media (max-width: 768px) {
+        .container { padding: 20px; }
+        .hero { min-height: 80vh; }
+        .stats-mega { grid-template-columns: 1fr; }
+        .services-wild, .combo-grid, .testimonials-grid { grid-template-columns: 1fr; }
+        .cta-buttons { flex-direction: column; }
+        .mega-btn { width: 100%; }
+        .flow-steps { flex-direction: column; }
+        .flow-arrow { transform: rotate(90deg); }
+        .booking-content { padding: 30px 20px; }
+        .time-slots-grid { grid-template-columns: repeat(2, 1fr); }
+    }
+</style>
+</head> <body> <div class="scroll-progress" id="scrollProgress"></div> <div class="bg-grid"></div> <div class="shape shape1"></div> <div class="shape shape2"></div> <div class="shape shape3"></div>
 <div class="hero">
-<div class="logo-explosion">IMPACT<br>GRAVITY</div>
-<div class="tagline">Empowering Your AI Career Journey</div>
-<div class="stats-mega">
-<div class="stat-box">
-<span class="stat-num">500+</span>
-<span class="stat-label">Clients</span>
-</div>
-<div class="stat-box">
-<span class="stat-num">95%</span>
-<span class="stat-label">Success</span>
-</div>
-<div class="stat-box">
-<span class="stat-num">1000+</span>
-<span class="stat-label">Calls</span>
-</div>
-</div>
+    <div class="logo-explosion">IMPACT<br>GRAVITY</div>
+    <div class="tagline">Empowering Your AI Career Journey Across the Globe</div>
+    
+    <div class="stats-mega">
+        <div class="stat-box">
+            <span class="stat-num">500+</span>
+            <span class="stat-label">Clients Elevated</span>
+        </div>
+        <div class="stat-box">
+            <span class="stat-num">95%</span>
+            <span class="stat-label">Success Rate</span>
+        </div>
+        <div class="stat-box">
+            <span class="stat-num">1000+</span>
+            <span class="stat-label">Interview Calls</span>
+        </div>
+    </div>
 </div>
 
 <div class="container">
-<button id="openBookingModal" style="padding: 20px 40px; background: linear-gradient(135deg, #14b8a6, #10b981); color: white; border: none; border-radius: 50px; font-size: 18px; cursor: pointer; margin: 50px 0;">Book a Call Now</button>
+    <div class="alert-crazy">
+        <h2>The December 2025 Hiring Reality</h2>
+        <p><strong>AI is now screening 90% of resumes.</strong> If your resume looks like it was generated by ChatGPT (or worse, actually was), it's getting auto-rejected. Recruiters see 100+ AI-spam resumes daily. Yours needs to be different. Not copy-paste. Not generic. <strong>Strategically crafted to beat both ATS algorithms AND human skepticism.</strong></p>
+    </div>
+    
+    <div class="services-wild">
+        <div class="service-wild">
+            <div class="service-emoji">AI</div>
+            <h3>AI Career Roadmap</h3>
+            <div class="service-price">₹5,999 <span class="price-usd">$70</span></div>
+            <p class="service-desc">Our team helps you apply AI in your current field and grow with AI. We curate the best resources to fit your budget and provide all necessary links and handbooks as per your requirement. Personalized 6-12 month career strategy with skill gaps, target companies, and interview prep.</p>
+        </div>
+        
+        <div class="service-wild">
+            <div class="service-emoji">CV</div>
+            <h3>Resume Writing</h3>
+            <div class="service-price">₹4,999 <span class="price-usd">$59</span></div>
+            <p class="service-desc">ATS-optimized, recruiter-approved resume that passes AI screening while showcasing your unique value. Not a template.</p>
+        </div>
+        
+        <div class="service-wild">
+            <div class="service-emoji">in</div>
+            <h3>LinkedIn Optimization</h3>
+            <div class="service-price">₹3,499 <span class="price-usd">$41</span></div>
+            <p class="service-desc">Transform your LinkedIn into a recruiter magnet. SEO-optimized profile, engaging content strategy, and network growth tactics.</p>
+        </div>
+    </div>
+    
+    <div class="testimonials-section">
+        <h2 class="testimonials-title">Success Stories</h2>
+        <div class="testimonials-grid">
+            <div class="testimonial-card">
+                <div class="testimonial-header">
+                    <div class="testimonial-avatar">AS</div>
+                    <div class="testimonial-info">
+                        <h4>Alana Shroff</h4>
+                        <span class="role">Clinical Researcher, Germany</span>
+                    </div>
+                </div>
+                <div class="testimonial-journey">
+                    <div class="journey-item before">
+                        <span class="journey-label">Before Impact Gravity</span>
+                        Normal biotech career
+                    </div>
+                    <div class="journey-item after">
+                        <span class="journey-label">After Impact Gravity</span>
+                        AI-leveraged career with roadmapping
+                    </div>
+                </div>
+                <p class="testimonial-text">
+                    "I got guidance in various usage of Python packages and AI tools in our career. It helped me grab a better role. The personalized approach made all the difference."
+                </p>
+            </div>
+            
+            <div class="testimonial-card">
+                <div class="testimonial-header">
+                    <div class="testimonial-avatar">RS</div>
+                    <div class="testimonial-info">
+                        <h4>Rishabh Sabarwal</h4>
+                        <span class="role">AI QA Tester</span>
+                    </div>
+                </div>
+                <div class="testimonial-journey">
+                    <div class="journey-item before">
+                        <span class="journey-label">Before Impact Gravity</span>
+                        Traditional QA Tester
+                    </div>
+                    <div class="journey-item after">
+                        <span class="journey-label">After Impact Gravity</span>
+                        AI-powered QA Tester
+                    </div>
+                </div>
+                <p class="testimonial-text">
+                    "The transition from manual testing to AI-driven QA was seamless with Impact Gravity. They showed me how to leverage AI tools that 10x my productivity and career value."
+                </p>
+            </div>
+            
+            <div class="testimonial-card">
+                <div class="testimonial-header">
+                    <div class="testimonial-avatar">AD</div>
+                    <div class="testimonial-info">
+                        <h4>Anonymous Designer</h4>
+                        <span class="role">AI Designer</span>
+                    </div>
+                </div>
+                <div class="testimonial-journey">
+                    <div class="journey-item before">
+                        <span class="journey-label">Before Impact Gravity</span>
+                        Traditional Graphic Designer
+                    </div>
+                    <div class="journey-item after">
+                        <span class="journey-label">After Impact Gravity</span>
+                        AI-empowered Designer
+                    </div>
+                </div>
+                <p class="testimonial-text">
+                    "From Photoshop to Midjourney and beyond - Impact Gravity helped me integrate AI into my design workflow. Now I'm creating work I never thought possible and commanding premium rates."
+                </p>
+            </div>
+        </div>
+    </div>
+    
+    <div class="combo-madness">
+        <h2 class="combo-title">COMBO PACKAGES</h2>
+        <div class="combo-grid">
+            <div class="combo-box">
+                <h4>Full Transformation</h4>
+                <div class="price">₹11,999 <span class="combo-usd">$141</span></div>
+                <div class="save-badge">SAVE ₹2,498!</div>
+                <ul class="features">
+                    <li>AI Career Roadmap</li>
+                    <li>Resume Writing</li>
+                    <li>LinkedIn Optimization</li>
+                    <li>Priority Support</li>
+                </ul>
+            </div>
+            
+            <div class="combo-box">
+                <h4>Professional Package</h4>
+                <div class="price">₹7,499 <span class="combo-usd">$88</span></div>
+                <div class="save-badge">SAVE ₹999!</div>
+                <ul class="features">
+                    <li>Resume Writing</li>
+                    <li>LinkedIn Optimization</li>
+                    <li>1 Revision Round</li>
+                    <li>Fast Delivery</li>
+                </ul>
+            </div>
+            
+            <div class="combo-box">
+                <h4>Career Starter</h4>
+                <div class="price">₹8,999 <span class="combo-usd">$106</span></div>
+                <div class="save-badge">SAVE ₹1,999!</div>
+                <ul class="features">
+                    <li>AI Career Roadmap</li>
+                    <li>LinkedIn Optimization</li>
+                    <li>Job Search Strategy</li>
+                    <li>Email Templates</li>
+                </ul>
+            </div>
+        </div>
+    </div>
+    
+    <div class="cta-explosion">
+        <div class="limited-fire">LIMITED: ₹1,000 OFF + FREE CONSULTATION!</div>
+        
+        <div class="cta-buttons">
+            <button id="openBookingModal" class="mega-btn btn-whatsapp">Book a Call Now</button>
+            <a href="mailto:impactgravityai@gmail.com?subject=Service%20Inquiry&body=Hi%20Impact%20Gravity%2C%20I%27m%20interested%20in%20your%20services" class="mega-btn btn-email">Email Us</a>
+        </div>
+        
+        <div class="contact">
+            <a href="mailto:impactgravityai@gmail.com">impactgravityai@gmail.com</a>
+        </div>
+        
+        <div class="process-flow">
+            <h3>How It Works</h3>
+            <div class="flow-steps">
+                <span class="flow-step">Book Your Service</span>
+                <span class="flow-arrow">→</span>
+                <span class="flow-step">Payment Done</span>
+                <span class="flow-arrow">→</span>
+                <span class="flow-step">Schedule a Call</span>
+                <span class="flow-arrow">→</span>
+                <span class="flow-step">Discussion</span>
+                <span class="flow-arrow">→</span>
+                <span class="flow-step">Get It Done in a Week</span>
+            </div>
+        </div>
+        
+        <div class="footer">
+            <div class="footer-logo">
+                <div class="logo-orbital-ring logo-ring-1"></div>
+                <div class="logo-orbital-ring logo-ring-2"></div>
+                <div class="logo-node logo-node-1"></div>
+                <div class="logo-node logo-node-2"></div>
+                <div class="logo-node logo-node-3"></div>
+                <div class="logo-node logo-node-4"></div>
+                <div class="logo-impact-arrow"></div>
+                <div class="logo-gravity-core"></div>
+            </div>
+            <div>© 2025 Impact Gravity | Trusted by professionals across industries for years</div>
+        </div>
+    </div>
+</div>
+<!-- Booking Modal -->
+<div class="booking-modal" id="bookingModal"> <div class="booking-content"> <button class="modal-close" id="closeModal">×</button>
+<!-- Step 1: Service Selection -->
+<div class="booking-step active" id="step1"> <h2 class="step-title">Select Your Service</h2> <div class="form-group"> <label class="form-label">Choose Service</label> <select class="form-select" id="serviceSelect"> <option value="">Select a service...</option> <option value="roadmap" data-price="5999" data-usd="70">AI Career Roadmap - ₹5,999 ($70)</option> <option value="resume" data-price="4999" data-usd="59">Resume Writing - ₹4,999 ($59)</option> <option value="linkedin" data-price="3499" data-usd="41">LinkedIn Optimization - ₹3,499 ($41)</option> <option value="full" data-price="11999" data-usd="141">Full Transformation - ₹11,999 ($141)</option> <option value="professional" data-price="7499" data-usd="88">Professional Package - ₹7,499 ($88)</option> <option value="starter" data-price="8999" data-usd="106">Career Starter - ₹8,999 ($106)</option> </select> </div> <div class="form-group"> <label class="form-label">Your Name</label> <input type="text" class="form-input" id="userName" placeholder="Enter your full name"> </div> <div class="form-group"> <label class="form-label">Email Address</label> <input type="email" class="form-input" id="userEmail" placeholder="your.email@example.com"> </div> <div class="form-group"> <label class="form-label">Phone Number</label> <input type="tel" class="form-input" id="userPhone" placeholder="+91 XXXXX XXXXX"> </div> <button class="modal-btn" id="continueToDate">Continue to Schedule</button> </div>
+<!-- Step 2: Date & Time Selection -->
+<div class="booking-step" id="step2"> <h2 class="step-title">Select Date & Time</h2> <div class="form-group"> <label class="form-label">Choose Date</label> <input type="date" class="form-input" id="bookingDate" min=""> </div> <div class="form-group"> <label class="form-label">Available Time Slots</label> <div class="time-slots-grid" id="timeSlots"> <div class="loading-spinner"></div> </div> </div> <button class="modal-btn modal-btn-secondary" id="backToDetails">Back</button> <button class="modal-btn" id="continueToPayment" disabled>Continue to Payment</button> </div>
+<!-- Step 3: Payment -->
+<div class="booking-step" id="step3"> <h2 class="step-title">Complete Payment</h2>
+            <div class="booking-summary">
+                <div class="summary-row">
+                    <span>Service:</span>
+                    <span id="summaryService">-</span>
+                </div>
+                <div class="summary-row">
+                    <span>Date & Time:</span>
+                    <span id="summaryDateTime">-</span>
+                </div>
+                <div class="summary-row">
+                    <span>Total Amount:</span>
+                    <span id="summaryAmount">-</span>
+                </div>
+            </div>
+            
+            <div class="payment-qr">
+                <h3 style="color: #334155; margin-bottom: 20px;">Scan to Pay with PhonePe</h3>
+                <div class="qr-placeholder">
+                    <div style="text-align: center;">
+                        <div style="font-size: 48px; margin-bottom: 10px;">📱</div>
+                        QR Code will appear here
+                    </div>
+                </div>
+                <div style="color: #64748b; margin: 20px 0;">OR</div>
+                <div>
+                    <div style="color: #64748b; margin-bottom: 10px;">UPI ID:</div>
+                    <div class="upi-id">impactgravity@okicici</div>
+                    <button class="modal-btn modal-btn-secondary" onclick="navigator.clipboard.writeText('impactgravity@okicici')" style="margin-top: 10px;">Copy UPI ID</button>
+                </div>
+            </div>
+            
+            <div class="payment-instructions">
+                <strong style="color: #10b981; font-size: 18px; display: block; margin-bottom: 15px;">Payment Instructions:</strong>
+                <ol style="padding-left: 20px;">
+                    <li>Open your PhonePe app</li>
+                    <li>Scan the QR code above OR enter the UPI ID</li>
+                    <li>Enter the amount shown in your booking summary</li>
+                    <li>Complete the payment</li>
+                    <li>Click "I've Completed Payment" below</li>
+                </ol>
+                <div style="margin-top: 15px; padding: 15px; background: rgba(239, 68, 68, 0.1); border-radius: 10px; border-left: 4px solid #ef4444;">
+                    <strong style="color: #fca5a5;">Important:</strong> Your booking will be confirmed only after payment verification. Please do not close this page.
+                </div>
+            </div>
+            
+            <button class="modal-btn modal-btn-secondary" id="backToSchedule">Back</button>
+            <button class="modal-btn" id="verifyPayment">I've Completed Payment</button>
+        </div>
+<!-- Step 4: Confirmation -->
+<div class="booking-step" id="step4"> <div class="success-icon">✓</div> <h2 class="step-title">Booking Confirmed!</h2>
+            <div style="text-align: center; color: #cbd5e1; font-size: 18px; line-height: 1.8; margin: 30px 0;">
+                <p style="margin-bottom: 20px;">Thank you! Your consultation call has been scheduled.</p>
+                
+                <div style="background: rgba(20, 184, 166, 0.1); border-radius: 20px; padding: 30px; margin: 30px 0;">
+                    <div style="font-size: 16px; color: #94a3b8; margin-bottom: 10px;">Scheduled For:</div>
+                    <div style="font-size: 24px; font-weight: 700; color: #14b8a6; margin-bottom: 20px;" id="confirmedDateTime">-</div>
+                    
+                    <a href="#" class="meet-link" id="meetLink" target="_blank">Join Google Meet</a>
+                    
+                    <div style="margin-top: 25px; font-size: 14px; color: #94a3b8;">
+                        <div>Booking ID: <span style="font-family: monospace; color: #14b8a6;" id="bookingId">-</span></div>
+                        <div>Payment ID: <span style="font-family: monospace; color: #14b8a6;" id="paymentId">-</span></div>
+                    </div>
+                </div>
+                
+                <p style="color: #94a3b8; font-size: 16px;">
+                    A confirmation email has been sent to <strong style="color: #14b8a6;" id="confirmedEmail">-</strong><br>
+                    with all the details and the Google Meet link.
+                </p>
+            </div>
+            
+            <button class="modal-btn" id="closeAfterBooking">Done</button>
+        </div>
+    </div>
 </div>
 
 <script>
-document.addEventListener('mousemove', (e) => {
-if (Math.random() > 0.8) {
-const dot = document.createElement('div');
-dot.className = 'cursor-dot';
-dot.style.left = e.pageX + 'px';
-dot.style.top = e.pageY + 'px';
-document.body.appendChild(dot);
-setTimeout(() => dot.remove(), 1000);
-}
-});
-
-document.getElementById('openBookingModal').addEventListener('click', () => {
-alert('Booking feature - Please integrate with your backend API');
-});
+// Scroll Progress Bar
+window.addEventListener('scroll', () => { const winScroll = document.body.scrollTop || document.documentElement.scrollTop; const height = document.documentElement.scrollHeight - document.documentElement.clientHeight; const scrolled = (winScroll / height) * 100; document.getElementById('scrollProgress').style.width = scrolled + '%'; });
+// Cursor Trail Effect
+document.addEventListener('mousemove', (e) => { if (Math.random() > 0.8) { const dot = document.createElement('div'); dot.className = 'cursor-dot'; dot.style.left = e.pageX + 'px'; dot.style.top = e.pageY + 'px'; document.body.appendChild(dot); setTimeout(() => dot.remove(), 1000); } });
+// 3D Card Effect
+document.querySelectorAll('.stat-box, .service-wild, .combo-box, .testimonial-card').forEach(card => { card.addEventListener('mousemove', (e) => { const rect = card.getBoundingClientRect(); const x = e.clientX - rect.left; const y = e.clientY - rect.top; const centerX = rect.width / 2; const centerY = rect.height / 2; const rotateX = (y - centerY) / 10; const rotateY = (centerX - x) / 10; card.style.transform = perspective(1000px) rotateX(${rotateX}deg) rotateY(${rotateY}deg) scale(1.05); });
+        card.addEventListener('mouseleave', () => {
+            card.style.transform = 'perspective(1000px) rotateX(0) rotateY(0) scale(1)';
+        });
+    });
+// Animate elements on scroll
+const animateOnScroll = () => { const elements = document.querySelectorAll('.service-wild, .combo-box, .testimonial-card'); elements.forEach(el => { const rect = el.getBoundingClientRect(); const isVisible = rect.top < window.innerHeight * 0.8; if (isVisible) { el.style.opacity = '1'; el.style.transform = 'translateY(0)'; } }); };
+    document.querySelectorAll('.service-wild, .combo-box, .testimonial-card').forEach(el => {
+        el.style.opacity = '0';
+        el.style.transform = 'translateY(50px)';
+        el.style.transition = 'all 0.6s ease';
+    });
+    
+    window.addEventListener('scroll', animateOnScroll);
+    animateOnScroll();
+// Booking System
+const bookingState = { service: null, serviceName: '', price: 0, priceUSD: 0, name: '', email: '', phone: '', date: '', time: '', bookingId: null, paymentId: null };
+    const modal = document.getElementById('bookingModal');
+    const steps = {
+        1: document.getElementById('step1'),
+        2: document.getElementById('step2'),
+        3: document.getElementById('step3'),
+        4: document.getElementById('step4')
+    };
+    let currentStep = 1;
+// Modal Controls
+document.getElementById('openBookingModal').addEventListener('click', () => { modal.classList.add('active'); document.body.style.overflow = 'hidden'; });
+    document.getElementById('closeModal').addEventListener('click', closeModal);
+    document.getElementById('closeAfterBooking').addEventListener('click', closeModal);
+    
+    function closeModal() {
+        modal.classList.remove('active');
+        document.body.style.overflow = 'auto';
+        resetBooking();
+    }
+    
+    function resetBooking() {
+        currentStep = 1;
+        showStep(1);
+        Object.keys(bookingState).forEach(key => {
+            if (typeof bookingState[key] === 'string') bookingState[key] = '';
+            else if (typeof bookingState[key] === 'number') bookingState[key] = 0;
+            else bookingState[key] = null;
+        });
+    }
+    
+    function showStep(stepNumber) {
+        Object.values(steps).forEach(step => step.classList.remove('active'));
+        steps[stepNumber].classList.add('active');
+        currentStep = stepNumber;
+    }
+// Step 1: Service Selection
+document.getElementById('continueToDate').addEventListener('click', () => { const service = document.getElementById('serviceSelect'); const name = document.getElementById('userName').value.trim(); const email = document.getElementById('userEmail').value.trim(); const phone = document.getElementById('userPhone').value.trim();
+        if (!service.value || !name || !email || !phone) {
+            alert('Please fill in all fields');
+            return;
+        }
+        
+        if (!email.includes('@')) {
+            alert('Please enter a valid email');
+            return;
+        }
+        
+        const selectedOption = service.options[service.selectedIndex];
+        bookingState.service = service.value;
+        bookingState.serviceName = selectedOption.text;
+        bookingState.price = parseInt(selectedOption.dataset.price);
+        bookingState.priceUSD = parseInt(selectedOption.dataset.usd);
+        bookingState.name = name;
+        bookingState.email = email;
+        bookingState.phone = phone;
+// Set minimum date to today
+const today = new Date().toISOString().split('T')[0]; document.getElementById('bookingDate').min = today;
+        showStep(2);
+    });
+// Step 2: Date & Time Selection
+document.getElementById('bookingDate').addEventListener('change', function() { loadTimeSlots(this.value); });
+    function loadTimeSlots(date) {
+        const container = document.getElementById('timeSlots');
+        container.innerHTML = '<div class="loading-spinner"></div>';
+// Simulate loading available slots (replace with actual API call)
+setTimeout(() => { const slots = generateTimeSlots(); container.innerHTML = '';
+            slots.forEach(slot => {
+                const slotEl = document.createElement('div');
+                slotEl.className = 'time-slot';
+                slotEl.textContent = slot;
+                slotEl.addEventListener('click', () => selectTimeSlot(slotEl, slot));
+                container.appendChild(slotEl);
+            });
+        }, 1000);
+    }
+    
+    function generateTimeSlots() {
+        const slots = [];
+        for (let hour = 10; hour < 18; hour++) {
+            slots.push(`${hour}:00`);
+            slots.push(`${hour}:30`);
+        }
+        return slots;
+    }
+    
+    function selectTimeSlot(element, time) {
+        document.querySelectorAll('.time-slot').forEach(slot => {
+            slot.classList.remove('selected');
+        });
+        element.classList.add('selected');
+        bookingState.time = time;
+        document.getElementById('continueToPayment').disabled = false;
+    }
+    
+    document.getElementById('backToDetails').addEventListener('click', () => showStep(1));
+    
+    document.getElementById('continueToPayment').addEventListener('click', () => {
+        const date = document.getElementById('bookingDate').value;
+        if (!date || !bookingState.time) {
+            alert('Please select date and time');
+            return;
+        }
+        
+        bookingState.date = date;
+// Update summary
+document.getElementById('summaryService').textContent = bookingState.serviceName; document.getElementById('summaryDateTime').textContent = ${bookingState.date} at ${bookingState.time}; document.getElementById('summaryAmount').textContent = ₹${bookingState.price} (${bookingState.priceUSD});
+// Generate booking ID
+bookingState.bookingId = 'BK' + Date.now().toString(36).toUpperCase();
+        showStep(3);
+    });
+// Step 3: Payment
+document.getElementById('backToSchedule').addEventListener('click', () => showStep(2));
+    document.getElementById('verifyPayment').addEventListener('click', () => {
+        const btn = document.getElementById('verifyPayment');
+        btn.disabled = true;
+        btn.textContent = 'Verifying Payment...';
+// Simulate payment verification (replace with actual webhook/API verification)
+setTimeout(() => { bookingState.paymentId = 'PAY' + Date.now().toString(36).toUpperCase();
+// Update confirmation screen
+document.getElementById('confirmedDateTime').textContent = ${new Date(bookingState.date).toLocaleDateString('en-US', { weekday: 'long', year: 'numeric', month: 'long', day: 'numeric' })} at ${bookingState.time};
+            document.getElementById('meetLink').href = `https://meet.google.com/${Math.random().toString(36).substring(7)}`;
+            document.getElementById('bookingId').textContent = bookingState.bookingId;
+            document.getElementById('paymentId').textContent = bookingState.paymentId;
+            document.getElementById('confirmedEmail').textContent = bookingState.email;
+// In production: Send to backend to create Calendar event and send emails
+console.log('Booking Data:', bookingState);
+            showStep(4);
+            btn.disabled = false;
+            btn.textContent = "I've Completed Payment";
+        }, 3000);
+    });
 </script>
-</body>
-</html>
+</body> </html>
+
