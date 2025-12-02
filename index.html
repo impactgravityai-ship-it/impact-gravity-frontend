@@ -1,9 +1,37 @@
 
-<!DOCTYPE html> <html lang="en"> <head> <meta charset="UTF-8"> <meta name="viewport" content="width=device-width, initial-scale=1.0"> <title>Impact Gravity - Wild Brochure</title> <style> @import url('https://fonts.googleapis.com/css2?family=Outfit:wght@400;600;800;900&family=Space+Grotesk:wght@700&display=swap');
+<!DOCTYPE html> <html lang="en"> <head> <meta charset="UTF-8"> <meta name="viewport" content="width=device-width, initial-scale=1.0"> <title>Impact Gravity - Brochure</title> <style> @import url('https://fonts.googleapis.com/css2?family=Outfit:wght@400;600;800;900&family=Space+Grotesk:wght@700&display=swap');
     * {
         margin: 0;
         padding: 0;
         box-sizing: border-box;
+        .ig-contact-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  justify-content: center;
+  margin-top: 24px;
+}
+
+.ig-btn {
+  padding: 10px 18px;
+  border-radius: 999px;
+  font-size: 0.9rem;
+  font-weight: 600;
+  text-decoration: none;
+  border: none;
+  cursor: pointer;
+  transition: transform 0.1s ease, box-shadow 0.1s ease;
+}
+
+.ig-btn-whatsapp { background: #22c55e; color: #022c22; }
+.ig-btn-email { background: #e5e7eb; color: #0f172a; }
+.ig-btn-calendar { background: #0ea5e9; color: #f9fafb; }
+
+.ig-btn:hover {
+  transform: translateY(-1px);
+  box-shadow: 0 8px 16px rgba(15, 23, 42, 0.15);
+}
+
     }
     
     body {
@@ -1302,6 +1330,35 @@
 <div class="booking-step" id="step4"> <div class="success-icon">✓</div> <h2 class="step-title">Booking Confirmed!</h2>
             <div style="text-align: center; color: #cbd5e1; font-size: 18px; line-height: 1.8; margin: 30px 0;">
                 <p style="margin-bottom: 20px;">Thank you! Your consultation call has been scheduled.</p>
+            <!-- Impact Gravity: post-booking contact + scheduling options -->
+<div class="ig-contact-actions">
+  <!-- WhatsApp -->
+  <a
+    href="https://wa.me/919611004176?text=Hi%20Impact%20Gravity%2C%20I%27d%20like%20to%20book%20an%20AI%20career%20call."
+    target="_blank"
+    class="ig-btn ig-btn-whatsapp"
+  >
+    Chat on WhatsApp
+  </a>
+
+  <!-- Email -->
+  <a
+    href="mailto:impactgravityai@gmail.com?subject=Book%20AI%20Career%20Call&body=Hi%20Impact%20Gravity%2C%0A%0AI%20want%20to%20book%20a%20career%20call.%20Here%20are%20my%20details:%0A-%20Name%3A%20%0A-%20Role%20/Current%20Stage%3A%20%0A-%20Preferred%20time%20slot%3A%20%0A%0AThanks!"
+    class="ig-btn ig-btn-email"
+  >
+    Email us
+  </a>
+
+  <!-- Google Calendar quick-add (user picks slot, you join with Meet) -->
+  <a
+    href="https://calendar.google.com/calendar/render?action=TEMPLATE&text=AI%20Career%20Consultation%20with%20Impact%20Gravity&details=Book%20a%2030-45%20minute%20AI%20career%20consultation%20with%20Impact%20Gravity.%20We%27ll%20discuss%20your%20goals%2C%20skills%2C%20and%20next%206-12%20month%20plan.&sf=true&output=xml"
+    target="_blank"
+    class="ig-btn ig-btn-calendar"
+  >
+    Add to Google Calendar
+  </a>
+</div>
+
                 
                 <div style="background: rgba(20, 184, 166, 0.1); border-radius: 20px; padding: 30px; margin: 30px 0;">
                     <div style="font-size: 16px; color: #94a3b8; margin-bottom: 10px;">Scheduled For:</div>
