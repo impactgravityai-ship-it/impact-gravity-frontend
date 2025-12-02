@@ -1,105 +1,227 @@
 <!DOCTYPE html>
-<html>
+<html lang="en">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Impact Gravity - Book Your Service</title>
+<title>Impact Gravity - Wild Brochure</title>
 <style>
-body { font-family: Arial, sans-serif; background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); min-height: 100vh; display: flex; align-items: center; justify-content: center; padding: 20px; }
-.container { background: white; border-radius: 10px; box-shadow: 0 10px 40px rgba(0,0,0,0.2); max-width: 500px; width: 100%; padding: 40px; }
-h1 { color: #333; margin-bottom: 10px; }
-.subtitle { color: #666; margin-bottom: 30px; font-size: 14px; }
-.form-group { margin-bottom: 20px; }
-label { display: block; color: #333; font-weight: 500; margin-bottom: 8px; }
-input, select, textarea { width: 100%; padding: 12px; border: 1px solid #ddd; border-radius: 5px; font-size: 14px; font-family: inherit; }
-button { width: 100%; padding: 12px; background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); color: white; border: none; border-radius: 5px; font-size: 16px; font-weight: 600; cursor: pointer; }
-button:hover { transform: translateY(-2px); box-shadow: 0 5px 20px rgba(102, 126, 234, 0.4); }
-.message { margin-top: 20px; padding: 12px; border-radius: 5px; display: none; }
-.message.success { background-color: #d4edda; color: #155724; border: 1px solid #c3e6cb; display: block; }
-.message.error { background-color: #f8d7da; color: #721c24; border: 1px solid #f5c6cb; display: block; }
-.services-info { background: #f8f9fa; padding: 15px; border-radius: 5px; margin-bottom: 20px; font-size: 13px; color: #666; }
+@import url('https://fonts.googleapis.com/css2?family=Outfit:wght@400;600;800;900&family=Space+Grotesk:wght@700&display=swap');
+* {
+margin: 0;
+padding: 0;
+box-sizing: border-box;
+}
+body {
+font-family: 'Outfit', sans-serif;
+background: #000;
+color: #fff;
+overflow-x: hidden;
+cursor: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" width="20" height="20"><circle cx="10" cy="10" r="8" fill="%2314b8a6"/></svg>'), auto;
+}
+.cursor-dot {
+width: 8px;
+height: 8px;
+background: linear-gradient(135deg, #14b8a6, #10b981);
+border-radius: 50%;
+position: fixed;
+pointer-events: none;
+z-index: 9999;
+mix-blend-mode: screen;
+animation: fade 1s forwards;
+}
+@keyframes fade {
+to {
+transform: scale(3);
+opacity: 0;
+}
+}
+.bg-grid {
+position: fixed;
+width: 100%;
+height: 100%;
+background: linear-gradient(90deg, rgba(20, 184, 166, 0.03) 1px, transparent 1px), linear-gradient(rgba(20, 184, 166, 0.03) 1px, transparent 1px);
+background-size: 50px 50px;
+animation: gridMove 20s linear infinite;
+z-index: 0;
+}
+@keyframes gridMove {
+0% { transform: translate(0, 0); }
+100% { transform: translate(50px, 50px); }
+}
+.shape {
+position: fixed;
+opacity: 0.15;
+animation: float 15s infinite ease-in-out;
+}
+.shape1 {
+width: 200px;
+height: 200px;
+background: linear-gradient(135deg, #14b8a6, transparent);
+border-radius: 30% 70% 70% 30% / 30% 30% 70% 70%;
+top: 10%;
+left: 5%;
+animation-delay: 0s;
+}
+.shape2 {
+width: 150px;
+height: 150px;
+background: linear-gradient(135deg, #10b981, transparent);
+border-radius: 50%;
+top: 60%;
+right: 10%;
+animation-delay: 5s;
+}
+.shape3 {
+width: 180px;
+height: 180px;
+background: linear-gradient(135deg, #06b6d4, transparent);
+border-radius: 20% 80% 20% 80% / 80% 20% 80% 20%;
+bottom: 15%;
+left: 50%;
+animation-delay: 10s;
+}
+@keyframes float {
+0%, 100% { transform: translate(0, 0) rotate(0deg); }
+33% { transform: translate(30px, -30px) rotate(120deg); }
+66% { transform: translate(-30px, 30px) rotate(240deg); }
+}
+.container {
+max-width: 1400px;
+margin: 0 auto;
+padding: 40px;
+position: relative;
+z-index: 10;
+}
+.hero {
+min-height: 100vh;
+display: flex;
+flex-direction: column;
+justify-content: center;
+align-items: center;
+text-align: center;
+position: relative;
+overflow: hidden;
+}
+.logo-explosion {
+font-family: 'Space Grotesk', sans-serif;
+font-size: clamp(48px, 10vw, 100px);
+font-weight: 900;
+background: linear-gradient(135deg, #14b8a6 0%, #10b981 25%, #06b6d4 50%, #f59e0b 75%, #ef4444 100%);
+background-size: 200% auto;
+-webkit-background-clip: text;
+-webkit-text-fill-color: transparent;
+background-clip: text;
+animation: gradientShift 3s ease infinite;
+letter-spacing: -0.05em;
+line-height: 1.1;
+margin-bottom: 10px;
+text-transform: uppercase;
+transform-style: preserve-3d;
+}
+@keyframes gradientShift {
+0%, 100% { background-position: 0% 50%; }
+50% { background-position: 100% 50%; }
+}
+.tagline {
+font-size: clamp(20px, 3vw, 36px);
+font-weight: 600;
+color: #14b8a6;
+margin-bottom: 50px;
+animation: fadeSlideUp 1s ease 0.3s both;
+}
+@keyframes fadeSlideUp {
+from {
+opacity: 0;
+transform: translateY(30px);
+}
+to {
+opacity: 1;
+transform: translateY(0);
+}
+}
+.stats-mega {
+display: grid;
+grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+gap: 30px;
+margin: 60px 0;
+perspective: 1000px;
+}
+.stat-box {
+background: linear-gradient(135deg, rgba(20, 184, 166, 0.1), rgba(16, 185, 129, 0.1));
+border: 3px solid transparent;
+border-radius: 30px;
+padding: 40px 30px;
+position: relative;
+transform-style: preserve-3d;
+transition: all 0.5s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+overflow: hidden;
+}
+.stat-box:hover {
+transform: rotateY(10deg) rotateX(10deg) scale(1.1);
+border-color: #14b8a6;
+}
+.stat-num {
+font-size: clamp(48px, 6vw, 72px);
+font-weight: 900;
+background: linear-gradient(135deg, #14b8a6, #06b6d4);
+-webkit-background-clip: text;
+-webkit-text-fill-color: transparent;
+background-clip: text;
+display: block;
+margin-bottom: 10px;
+}
+.stat-label {
+font-size: 16px;
+color: #94a3b8;
+font-weight: 600;
+text-transform: uppercase;
+letter-spacing: 2px;
+}
 </style>
 </head>
 <body>
+<div class="bg-grid"></div>
+<div class="shape shape1"></div>
+<div class="shape shape2"></div>
+<div class="shape shape3"></div>
+
+<div class="hero">
+<div class="logo-explosion">IMPACT<br>GRAVITY</div>
+<div class="tagline">Empowering Your AI Career Journey</div>
+<div class="stats-mega">
+<div class="stat-box">
+<span class="stat-num">500+</span>
+<span class="stat-label">Clients</span>
+</div>
+<div class="stat-box">
+<span class="stat-num">95%</span>
+<span class="stat-label">Success</span>
+</div>
+<div class="stat-box">
+<span class="stat-num">1000+</span>
+<span class="stat-label">Calls</span>
+</div>
+</div>
+</div>
+
 <div class="container">
-<h1>Impact Gravity</h1>
-<p class="subtitle">Book your career transformation service</p>
-<div class="services-info">
-<p style="font-weight: 600; margin-bottom: 10px;">Available Services:</p>
-<div>AI Career Roadmap - INR 5,999 ($70)</div>
-<div>Resume Writing - INR 4,999 ($59)</div>
-<div>LinkedIn Optimization - INR 3,499 ($41)</div>
-<div>Full Transformation - INR 11,999 ($141)</div>
+<button id="openBookingModal" style="padding: 20px 40px; background: linear-gradient(135deg, #14b8a6, #10b981); color: white; border: none; border-radius: 50px; font-size: 18px; cursor: pointer; margin: 50px 0;">Book a Call Now</button>
 </div>
-<form id="bookingForm">
-<div class="form-group">
-<label for="service">Select Service</label>
-<select id="service" required>
-<option value="">-- Choose a service --</option>
-<option value="ai-roadmap">AI Career Roadmap</option>
-<option value="resume">Resume Writing</option>
-<option value="linkedin">LinkedIn Optimization</option>
-<option value="full">Full Transformation</option>
-</select>
-</div>
-<div class="form-group">
-<label for="name">Full Name</label>
-<input type="text" id="name" required>
-</div>
-<div class="form-group">
-<label for="email">Email</label>
-<input type="email" id="email" required>
-</div>
-<div class="form-group">
-<label for="phone">Phone</label>
-<input type="tel" id="phone" required>
-</div>
-<div class="form-group">
-<label for="date">Preferred Date</label>
-<input type="date" id="date" required>
-</div>
-<button type="submit">Book Now</button>
-<div id="message" class="message"></div>
-</form>
-</div>
+
 <script>
-const API_BASE_URL = 'https://impact-gravity-backend.onrender.com';
-const apiService = {
-  async createBooking(data) {
-    const response = await fetch(API_BASE_URL + '/api/create-booking', {
-      method: 'POST',
-      headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify(data)
-    });
-    if (!response.ok) throw new Error('Failed to create booking');
-    return await response.json();
-  }
-};
-document.getElementById('bookingForm').addEventListener('submit', async (e) => {
-  e.preventDefault();
-  const messageEl = document.getElementById('message');
-  const submitBtn = document.querySelector('button');
-  try {
-    submitBtn.disabled = true;
-    submitBtn.textContent = 'Booking...';
-    const data = {
-      service: document.getElementById('service').value,
-      name: document.getElementById('name').value,
-      email: document.getElementById('email').value,
-      phone: document.getElementById('phone').value,
-      date: document.getElementById('date').value
-    };
-    const response = await apiService.createBooking(data);
-    messageEl.textContent = 'Success! Booking ID: ' + response.bookingId;
-    messageEl.className = 'message success';
-    document.getElementById('bookingForm').reset();
-  } catch (error) {
-    messageEl.textContent = 'Error: ' + error.message;
-    messageEl.className = 'message error';
-  } finally {
-    submitBtn.disabled = false;
-    submitBtn.textContent = 'Book Now';
-  }
+document.addEventListener('mousemove', (e) => {
+if (Math.random() > 0.8) {
+const dot = document.createElement('div');
+dot.className = 'cursor-dot';
+dot.style.left = e.pageX + 'px';
+dot.style.top = e.pageY + 'px';
+document.body.appendChild(dot);
+setTimeout(() => dot.remove(), 1000);
+}
+});
+
+document.getElementById('openBookingModal').addEventListener('click', () => {
+alert('Booking feature - Please integrate with your backend API');
 });
 </script>
 </body>
